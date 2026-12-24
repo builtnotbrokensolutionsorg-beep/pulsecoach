@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+# Public values (they are sent to every browser). Secret keys never go in this file.
+  NEXT_PUBLIC_SUPABASE_URL = "https://fhttvzfgvkgivjsfoktz.supabase.co"
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-tz1ZYvErKL7KKwJ9FdKDw_-HRXH7kl"

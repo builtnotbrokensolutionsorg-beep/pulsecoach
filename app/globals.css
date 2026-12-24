@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #faf8f5;
+  --color-surface: #fffdfb;
+  --color-line: #e9e4dc;
+  --color-ink: #273142;
+  --color-muted: #4f5866;
+  --color-accent: #b84a30;
+  --color-danger: #b3261e;
+  --color-bubble: #eeebe6;
+  --color-cheer: #fff0d6;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  /* Everything is sized in rem, so this makes all text and buttons bigger */
+  font-size: 112.5%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* "Blur details" on the Today screen */
+[data-blur="true"] .private {
+  filter: blur(7px);
+  user-select: none;
+}
+
+[data-blur="true"] input.private:focus {
+  filter: none;
+}
