@@ -38,7 +38,7 @@ function Bubble({ message }: { message: ChatMessage }) {
         <img src={message.imageUrl} alt="Photo you sent" className="max-h-60 max-w-[80%] rounded-3xl border border-line object-cover" />
       )}
       {message.content && (
-        <p className={`max-w-[85%] rounded-3xl px-4 py-2.5 wrap-break-word whitespace-pre-wrap ${mine ? "rounded-br-md bg-accent text-white" : "rounded-bl-md bg-bubble"}`}>
+        <p className={`max-w-[85%] rounded-3xl px-4 py-2.5 wrap-break-word whitespace-pre-wrap ${mine ? "rounded-br-md bg-accent text-white" : "rounded-bl-md bg-bubble shadow-sm"}`}>
           {message.content}
         </p>
       )}
@@ -148,7 +148,7 @@ export function Chat({ history }: { history: ChatMessage[] }) {
       </ul>
       <div ref={end} />
 
-      <div className="sticky bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] -mx-4 -mb-5 space-y-2 border-t border-line bg-canvas px-4 pt-2 pb-2">
+      <div className="sticky bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] -mx-4 -mb-5 space-y-2 border-t border-line bg-white/90 px-4 pt-2 pb-2 backdrop-blur">
         {error && (
           <p role="alert" className="text-sm text-danger">
             {error}

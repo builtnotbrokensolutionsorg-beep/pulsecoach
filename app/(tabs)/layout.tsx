@@ -15,7 +15,7 @@ export default async function TabsLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-canvas/95 py-2 pr-2 pl-4 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-white/75 py-2 pr-2 pl-4 pt-[max(0.5rem,env(safe-area-inset-top))] backdrop-blur">
         <span className="flex items-center gap-2 font-bold">
           <Logo className="h-7 w-7" />
           PulseCoach

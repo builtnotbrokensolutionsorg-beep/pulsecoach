@@ -7,9 +7,9 @@ export function AuthScreen({ configured, notice }: { configured: boolean; notice
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col justify-center gap-6 px-5 py-10">
       <div className="space-y-3">
-        <Logo className="h-12 w-12" />
-        <h1 className="text-3xl font-bold tracking-tight">PulseCoach</h1>
-        <p className="text-muted">A friendly nudge to keep the promises you make to yourself.</p>
+        <Logo className="h-14 w-14 drop-shadow-md" />
+        <h1 className="text-4xl font-bold tracking-tight">PulseCoach</h1>
+        <p className="text-lg text-ink">A friendly nudge to keep the promises you make to yourself.</p>
       </div>
 
       <InstallButton />
@@ -20,9 +20,9 @@ export function AuthScreen({ configured, notice }: { configured: boolean; notice
         </p>
       )}
 
-      <div className="rounded-3xl border border-line bg-surface p-4">
+      <div className="rounded-3xl border border-white bg-white/90 p-4 shadow-xl shadow-[#c9775a]/20">
         {configured ? (
-          <AuthForm />
+          <AuthForm start={notice === "confirmed" ? "signin" : "signup"} />
         ) : (
           <p className="text-sm">
             Setup needed: add your Supabase URL and publishable key to <code>.env.local</code>, then restart the app.
@@ -30,7 +30,7 @@ export function AuthScreen({ configured, notice }: { configured: boolean; notice
         )}
       </div>
 
-      <p className="text-center text-xs text-muted">{DISCLAIMER}</p>
+      <p className="rounded-2xl bg-white/70 px-3 py-2 text-center text-xs text-muted">{DISCLAIMER}</p>
     </main>
   );
 }

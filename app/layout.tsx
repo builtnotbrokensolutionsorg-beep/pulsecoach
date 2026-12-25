@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Backdrop } from "@/components/backdrop";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#faf8f5",
+  themeColor: "#ffd2b0",
 };
 
 // Runs before the app loads, so the browser's install offer isn't missed.
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="font-sans">
         <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
+        <Backdrop />
         {children}
       </body>
     </html>

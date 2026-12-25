@@ -9,12 +9,13 @@ Next.js 16 (App Router, TypeScript), Tailwind CSS 4, Supabase (Postgres, email/p
 1. Create a Supabase project.
 2. Apply the database: in the Supabase dashboard open **SQL Editor** and run each file once, in this order
    (with the Supabase CLI instead: `supabase link`, then `supabase db push`):
-   (`supabase/setup.sql` is all three in one, for pasting once into a new project.)
+   (`supabase/setup.sql` is all four in one, for pasting once into a new project.)
    - `supabase/migrations/0001_init.sql`: 7 tables with Row Level Security, the profile trigger, and the private `uploads` bucket with owner-only policies.
    - `supabase/migrations/0002_onboarding_and_progress.sql`: functions for onboarding, the daily mission roll-over, streak and points. No new tables.
    - `supabase/migrations/0003_morning_start.sql`: the once-a-day morning message and two columns on `users` for the notification.
+   - `supabase/migrations/0004_one_step_signup.sql`: new accounts work straight away with no email link, and only 3 can ever be made. Change the number in that file to allow more.
 3. In **Authentication**: keep the Email provider on. Under **URL Configuration** set the Site URL and add
-   `http://localhost:3000/` (and later your live address) to the Redirect URLs, so confirmation emails come back to the app.
+   `http://localhost:3000/` (and later your live address) to the Redirect URLs, for good measure. No confirmation email is needed (see 0004).
 4. Copy `.env.example` to `.env.local` and fill it in.
 
 | Key | Needed now | What it is |

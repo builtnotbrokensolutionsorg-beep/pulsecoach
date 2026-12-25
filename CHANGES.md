@@ -1,5 +1,10 @@
 # Changes
 
+## One-step sign-up and warmer backgrounds (latest)
+- New: components/backdrop.tsx (sunrise art), supabase/migrations/0004_one_step_signup.sql (accounts work at once, 3 at most), supabase/tests/signup.sql
+- Changed: app/actions.ts, components/auth-form.tsx, components/auth-screen.tsx, app/layout.tsx, app/manifest.ts, app/globals.css,
+  app/(tabs)/layout.tsx, components/chat/chat.tsx, supabase/setup.sql, supabase/tests/{shim.sql,run.sh}, README.md
+
 ## Install button and hosting (latest)
 - New: lib/install.ts, components/install-button.tsx, netlify.toml, supabase/setup.sql (the three migrations in one)
 - Changed: app/layout.tsx, app/(tabs)/layout.tsx, components/auth-screen.tsx, components/morning-nudge.tsx,
