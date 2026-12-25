@@ -1,5 +1,8 @@
 # Changes
 
+## Coach reaches Claude on Netlify (latest)
+- Changed: lib/coach/llm.ts (always calls api.anthropic.com with LLM_API_KEY; Netlify's AI Gateway settings are ignored)
+
 ## One-step sign-up and warmer backgrounds (latest)
 - New: components/backdrop.tsx (sunrise art), supabase/migrations/0004_one_step_signup.sql (accounts work at once, 3 at most), supabase/tests/signup.sql
 - Changed: app/actions.ts, components/auth-form.tsx, components/auth-screen.tsx, app/layout.tsx, app/manifest.ts, app/globals.css,

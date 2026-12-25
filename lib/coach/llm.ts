@@ -3,7 +3,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 
-export const llmConfigured = () => Boolean(process.env.LLM_API_KEY);
+// A key pasted on a phone often picks up a space or a new line.
+const apiKey = () => process.env.LLM_API_KEY?.trim();
+
+export const llmConfigured = () => Boolean(apiKey());
 
 const DEFAULT_MODEL = "claude-opus-5-6";
 
@@ -18,7 +21,15 @@ export async function generate({
   schema: z.ZodType;
 }) {
   const model = process.env.LLM_MODEL || DEFAULT_MODEL;
-  const client = new Anthropic({ apiKey: process.env.LLM_API_KEY, timeout: 45_000, maxRetries: 1 });
+  // The address is spelled out on purpose. Netlify sets ANTHROPIC_BASE_URL to its own
+  // AI service, and the SDK would pick that up and send the person's key there, where it's refused.
+  const client = new Anthropic({
+    apiKey: apiKey(),
+    authToken: null,
+    baseURL: process.env.LLM_BASE_URL || "https://api.anthropic.com",
+    timeout: 45_000,
+    maxRetries: 1,
+  });
 
   // If a safety filter declines a request, these models can retry it on another Claude model.
   const canFallBack = /^claude-(opus-5|sonnet-5-[56]|fable-5)/.test(model);
