@@ -1,13 +1,13 @@
 import { AuthForm } from "@/components/auth-form";
+import { Buddy } from "@/components/buddy";
 import { InstallButton } from "@/components/install-button";
-import { Logo } from "@/components/logo";
 import { DISCLAIMER } from "@/lib/disclaimer";
 
 export function AuthScreen({ configured, notice }: { configured: boolean; notice?: string }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col justify-center gap-6 px-5 py-10">
       <div className="space-y-3">
-        <Logo className="h-14 w-14 drop-shadow-md" />
+        <Buddy className="h-28 w-28" />
         <h1 className="text-4xl font-bold tracking-tight">PulseCoach</h1>
         <p className="text-lg text-ink">A friendly nudge to keep the promises you make to yourself.</p>
       </div>

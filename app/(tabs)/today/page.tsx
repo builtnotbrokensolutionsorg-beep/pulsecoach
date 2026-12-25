@@ -9,7 +9,7 @@ import type { Mission } from "@/lib/missions";
 import { ensureMorningMessage } from "@/lib/morning";
 import { requireOnboarded } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
-import { greeting } from "@/lib/words";
+import { greeting, isChristmas } from "@/lib/words";
 
 export const metadata = { title: "Today" };
 
@@ -66,7 +66,12 @@ export default async function TodayPage() {
         </div>
       }
     >
-      <MissionList missions={(missions.data ?? []) as Mission[]} name={name} />
+      <MissionList
+        missions={(missions.data ?? []) as Mission[]}
+        name={name}
+        hour={localHour(profile.timezone)}
+        christmas={isChristmas(today)}
+      />
 
       <section className="rounded-3xl bg-ink p-5 text-white">
         <p className="font-semibold">

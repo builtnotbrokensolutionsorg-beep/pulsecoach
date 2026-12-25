@@ -34,3 +34,11 @@ body {
 [data-blur="true"] input.private:focus {
   filter: none;
 }
+
+/* Biscuit: a gentle bob, and a happy hop when cheering */
+@keyframes buddy-bob { 50% { transform: translateY(-4px); } }
+@keyframes buddy-jump { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-14px) rotate(-6deg); } 60% { transform: translateY(0) rotate(5deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .buddy-bob { animation: buddy-bob 3s ease-in-out infinite; }
+  .buddy-jump { animation: buddy-jump 0.9s ease-in-out 3; }
+}

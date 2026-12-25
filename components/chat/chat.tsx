@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Buddy } from "@/components/buddy";
 import { LIMITS, type ChatMessage, type Intent } from "@/lib/coach/types";
 import { DISCLAIMER } from "@/lib/disclaimer";
+import { buddyHello } from "@/lib/words";
 
 const CHIPS: { intent: Intent; label: string; placeholder: string }[] = [
   { intent: "meal_log", label: "I ate", placeholder: "What did you eat?" },
@@ -69,7 +71,17 @@ function Bubble({ message }: { message: ChatMessage }) {
   );
 }
 
-export function Chat({ history }: { history: ChatMessage[] }) {
+export function Chat({
+  history,
+  name,
+  hour,
+  christmas,
+}: {
+  history: ChatMessage[];
+  name: string | null;
+  hour: number;
+  christmas: boolean;
+}) {
   const router = useRouter();
   const [recent, setRecent] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
@@ -77,6 +89,8 @@ export function Chat({ history }: { history: ChatMessage[] }) {
   const [mode, setMode] = useState<Intent>("text");
   const [pending, setPending] = useState<{ text: string; photo: boolean } | null>(null);
   const [error, setError] = useState("");
+  // Set when the last reply ticked something off or saved a log: Biscuit celebrates.
+  const [cheering, setCheering] = useState("");
   const picker = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
@@ -110,6 +124,11 @@ export function Chat({ history }: { history: ChatMessage[] }) {
         return;
       }
       setRecent((list) => [...list, ...result.messages]);
+      const receipts = (result.messages as ChatMessage[]).flatMap((m) => m.receipts);
+      const ticked = receipts.some((r) => r.type === "toggle_mission" && r.label.startsWith("Done"));
+      const logged = receipts.some((r) => r.type === "log_health");
+      const who = name ? `, ${name}` : "";
+      setCheering(ticked ? `Hooray${who}! You ticked one off.` : logged ? `Well done for telling me${who}!` : "");
       if (!checkin) {
         setText("");
         setPhoto(null);
@@ -126,6 +145,12 @@ export function Chat({ history }: { history: ChatMessage[] }) {
   return (
     <section className="flex flex-1 flex-col">
       <h1 className="sr-only">Chat</h1>
+      <div className="sticky top-[calc(3.75rem+1px)] z-[5] -mx-4 -mt-5 mb-3 flex items-center gap-2 border-b border-line bg-white/85 px-4 py-1.5 backdrop-blur">
+        <Buddy mood={cheering ? "cheer" : hour < 12 ? "morning" : "hello"} className="h-20 w-20" />
+        <p role="status" className={`flex-1 rounded-2xl rounded-bl-md px-3 py-2 leading-snug font-semibold ${cheering ? "bg-cheer" : "bg-white shadow-sm"}`}>
+          {cheering || buddyHello({ hour, name, christmas })}
+        </p>
+      </div>
       <ul aria-live="polite" className="flex-1 space-y-3 pb-4">
         {messages.map((m) => (
           <Bubble key={m.id} message={m} />

@@ -1,5 +1,10 @@
 # Changes
 
+## Biscuit, the little companion (latest)
+- New: components/buddy.tsx (an original creature; only happy faces)
+- Changed: components/chat/chat.tsx, components/today/mission-list.tsx, components/auth-screen.tsx, app/(tabs)/page.tsx,
+  app/(tabs)/today/page.tsx, lib/words.ts, app/globals.css
+
 ## Coach reaches Claude on Netlify (latest)
 - Changed: lib/coach/llm.ts (always calls api.anthropic.com with LLM_API_KEY; Netlify's AI Gateway settings are ignored)
 

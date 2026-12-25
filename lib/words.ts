@@ -13,6 +13,17 @@ export function cheer(done: number, total: number, name: string | null) {
   return `Brilliant${named(name)}! That's ${done} done. You're doing so well.`;
 }
 
+/** True on Christmas Eve and Christmas Day. `day` is YYYY-MM-DD where the person is. */
+export const isChristmas = (day: string) => day.endsWith("-12-24") || day.endsWith("-12-25");
+
+/** What Biscuit says before anything has happened. Never about what was missed. */
+export function buddyHello(now: { hour: number; name: string | null; christmas: boolean }) {
+  if (now.christmas) return `Merry Christmas${named(now.name)}! I'm Biscuit, and I'm so happy to see you.`;
+  if (now.hour < 12) return `Good morning${named(now.name)}! I'm Biscuit. I've been waiting to see you.`;
+  if (now.hour < 18) return `Hi${named(now.name)}! It's lovely to see you.`;
+  return `Good evening${named(now.name)}! Every little bit you did today counts.`;
+}
+
 export const SAVED_CHEER = "Well done for checking in. Looking after yourself counts.";
 
 /** The message waiting in the chat each morning. Built from the data, so it costs nothing to make. */

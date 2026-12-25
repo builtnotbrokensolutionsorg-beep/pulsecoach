@@ -2,10 +2,21 @@
 
 import { useOptimistic, useState, useTransition } from "react";
 import { addMission, setMissionCompleted } from "@/app/(tabs)/today/actions";
+import { Buddy } from "@/components/buddy";
 import type { Mission } from "@/lib/missions";
-import { cheer } from "@/lib/words";
+import { buddyHello, cheer } from "@/lib/words";
 
-export function MissionList({ missions, name }: { missions: Mission[]; name: string | null }) {
+export function MissionList({
+  missions,
+  name,
+  hour,
+  christmas,
+}: {
+  missions: Mission[];
+  name: string | null;
+  hour: number;
+  christmas: boolean;
+}) {
   const [shown, tick] = useOptimistic(missions, (list, change: { id: string; completed: boolean }) =>
     list.map((m) => (m.id === change.id ? { ...m, completed: change.completed } : m)),
   );
@@ -17,6 +28,7 @@ export function MissionList({ missions, name }: { missions: Mission[]; name: str
 
   const done = shown.filter((m) => m.completed).length;
   const all = shown.length > 0 && done === shown.length;
+  const happy = praise || (done > 0 ? cheer(done, shown.length, name) : "");
 
   function toggle(id: string, completed: boolean) {
     const after = done + (completed ? 1 : -1);
@@ -43,6 +55,17 @@ export function MissionList({ missions, name }: { missions: Mission[]; name: str
   }
 
   return (
+    <>
+    <div className="flex items-center gap-2">
+      <Buddy mood={happy ? "cheer" : hour < 12 ? "morning" : "hello"} className="h-32 w-32" />
+      {/* Stays in the page so screen readers hear what Biscuit says. */}
+      <div role="status" aria-live="polite" className="flex-1">
+        <p className={`rounded-3xl rounded-bl-md p-4 text-lg leading-snug font-semibold shadow-sm ${happy ? "bg-cheer" : "bg-white"}`}>
+          {happy ? `${all ? "🎉 " : ""}${happy}` : buddyHello({ hour, name, christmas })}
+        </p>
+      </div>
+    </div>
+
     <section className="space-y-3 rounded-3xl border border-line bg-surface p-4">
       <h2 className="text-xl font-bold">Today&apos;s list</h2>
       {shown.length > 0 && (
@@ -55,15 +78,6 @@ export function MissionList({ missions, name }: { missions: Mission[]; name: str
           </div>
         </div>
       )}
-
-      {/* Stays in the page so screen readers hear the praise when it appears. */}
-      <div role="status" aria-live="polite">
-        {(praise || all) && (
-          <p className="rounded-2xl bg-cheer p-4 text-center text-xl font-bold text-ink">
-            🎉 {praise || cheer(done, shown.length, name)}
-          </p>
-        )}
-      </div>
 
       {shown.length === 0 && <p className="text-muted">Nothing on today&apos;s list yet. Add one small thing.</p>}
 
@@ -115,5 +129,6 @@ export function MissionList({ missions, name }: { missions: Mission[]; name: str
         </button>
       )}
     </section>
+    </>
   );
 }
